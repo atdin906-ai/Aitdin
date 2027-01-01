@@ -1,0 +1,33 @@
+
+name: Unpack Aitdin source
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/unpack-aitdin.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract project files
+        run: |
+          test -f aitdin-railway-ready.zip
+          mkdir -p .aitdin-extract
+          unzip -q -o aitdin-railway-ready.zip -d .aitdin-extract
+          cp -a .aitdin-extract/. .
+          rm -rf .aitdin-extract
+          rm -f aitdin-railway-ready.zip aitdin-final.zip
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract Aitdin source files"
+          git push
