@@ -1,0 +1,16 @@
+{
+  "name": "aitdin",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Aitdin — lightweight, self-hostable community and messaging platform",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "NODE_ENV=development node --watch server.js",
+    "test": "node --test",
+    "benchmark": "node bench/latency.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "MIT"
+}
